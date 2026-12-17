@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ангиоцентр — сосудистая клиника: диагностика, флебология, стационар</title>
+<style>
+  :root{
+    --bg:#F3F8FC;
+    --card:#FFFFFF;
+    --ink:#10273C;
+    --muted:#51677C;
+    --blue:#1E6FB8;
+    --blue-dark:#144C80;
+    --tint:#DCEBF8;
+    --line:#D9E6F1;
+    --text:"Segoe UI",system-ui,sans-serif;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{width:min(1100px,100% - 48px);margin-inline:auto}
+  @media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+  .topline{background:var(--blue-dark);color:#cfe2f4;font-size:13px;padding:8px 0}
+  .topline .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .header{background:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:22px;min-height:70px}
+  .brand{font-size:20px;font-weight:800;letter-spacing:.02em}
+  .brand span{color:var(--blue)}
+  .nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+  .nav a:hover{color:var(--blue)}
+  @media(max-width:820px){.nav{gap:14px}.nav a.cta{display:none}}
+
+  .btn{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:13px 26px;font-weight:700;text-decoration:none;cursor:pointer;border:0;font:inherit;font-size:16px}
+  .btn:hover{background:var(--blue-dark)}
+
+  .hero{padding:64px 0 48px}
+  .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero-inner{grid-template-columns:1fr;padding:0}}
+  .hero .badge{display:inline-block;background:var(--tint);color:var(--blue-dark);font-size:13px;font-weight:700;border-radius:999px;padding:7px 16px;margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+  .hero h1 span{color:var(--blue)}
+  .hero p{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:520px}
+  .quick{background:var(--blue);color:#fff;border-radius:var(--radius);padding:24px;display:grid;gap:12px;box-shadow:0 18px 40px -28px rgba(16,60,100,.7)}
+  .quick b{font-size:17px;color:#dbeefc}
+  .quick .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#cfe4f5;padding-top:10px;border-top:1px solid rgba(255,255,255,.28)}
+
+  .section{padding:60px 0}
+  .section-head{max-width:660px;margin-bottom:30px}
+  .section-head .k{color:var(--blue);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 10px}
+  .section-head h2{font-size:clamp(26px,3.6vw,38px);margin:0;font-weight:800;line-height:1.1}
+  .section-head p{margin:12px 0 0;color:var(--muted);font-size:16px}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+  .tab:hover{border-color:var(--blue);color:var(--blue)}
+  .tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tab-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,34px)}
+  .tab-panel.on{display:block;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:720px){.panel-grid{grid-template-columns:1fr}}
+  .panel-item h3{margin:0 0 6px;font-size:19px}
+  .panel-item p{margin:0 0 8px;color:var(--muted);font-size:15px}
+  .panel-item .price{font-weight:800;color:var(--blue);font-size:17px}
+
+  .dark{background:var(--blue-dark);color:#fff;border-radius:28px;padding:52px 0;margin:0 12px}
+  .dark .wrap{padding:0 24px}
+  .dark .section-head .k{color:#9cc8ef}
+  .dark .section-head p{color:#c6dcf0}
+  .dark .section-head h2{color:#fff}
+  .dark .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.dark .grid2{grid-template-columns:1fr}}
+  .dark .doc{background:rgba(255,255,255,.07);border-radius:16px;padding:22px}
+  .dark .doc b{display:block;font-size:17.5px;color:#bfe0fb;margin-bottom:6px}
+  .dark .doc p{margin:0;color:#cfe2f4;font-size:15px}
+
+  .slider{background:transparent;border:0;border-radius:var(--radius);overflow:hidden}
+  .slider-track{display:flex;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .slide{flex:0 0 100%;padding:28px 30px;display:flex;gap:22px;align-items:center;background:#fff;border:2px solid var(--blue);border-radius:var(--radius);margin:0;box-sizing:border-box}
+  @media(max-width:640px){.slide{flex-direction:column;text-align:center}}
+  .slide .avatar{width:84px;height:84px;border-radius:50%;background:var(--tint);color:var(--blue-dark);display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+  .slide b{display:block;font-size:19px}
+  .slide .role{color:var(--blue);font-weight:700;font-size:15px;margin:4px 0}
+  .slide p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .slider-nav{display:flex;justify-content:space-between;align-items:center;padding:0 18px 18px}
+  .dots{display:flex;gap:8px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s}
+  .dots i.on{background:var(--blue)}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:18px;color:var(--blue);display:grid;place-items:center}
+  .arrows button:hover{border-color:var(--blue);background:var(--tint)}
+
+  .entry-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  @media(max-width:820px){.entry-row{grid-template-columns:1fr}}
+  .form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,34px);display:grid;gap:12px}
+  .form h2{margin:0 0 4px;font-size:24px}
+  .form label{font-weight:600;font-size:14px}
+  .form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--ink)}
+  textarea{min-height:80px;resize:vertical}
+  .status{display:none;padding:14px;border-radius:12px;background:#E9F7EF;color:#14653A;font-weight:700}
+  .status.show{display:block}
+  .entry-note p{color:var(--muted);margin:0 0 14px}
+  .entry-note .contact-lines{display:grid;gap:8px;font-size:16px}
+  .entry-note .contact-lines span{font-weight:700;color:var(--blue);cursor:default}
+
+  .footer{background:#0A1B2C;color:#9fb6cb;text-align:center;padding:28px 0;font-size:14px;margin-top:50px}
+  .footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="topline">
+  <div class="wrap">
+    <span>Сосудистая клиника: диагностика, флебология, стационар</span>
+    <span>+7 (000) 000-00-00 · ежедневно 8:00–21:00</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="brand">Ангио<span>центр</span></div>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#about">О клинике</a>
+      <a href="#doctors">Врачи</a>
+      <a class="cta" href="#entry">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">Есть противопоказания — нужна консультация</span>
+      <h1>Ориентируемся на сосуды. <span>И на вас.</span></h1>
+      <p>Диагностика одним днём, лечение варикоза без операции и стационар с наблюдением. Без очередей и лишних направлений.</p>
+      <a class="btn" href="#entry">Записаться на приём</a>
+    </div>
+    <div class="quick">
+      <b>Как это устроено</b>
+      <div class="row"><span>УЗИ сосудов</span><span>в день визита</span></div>
+      <div class="row"><span>Консультация хирурга</span><span>пн–сб</span></div>
+      <div class="row"><span>План лечения</span><span>сразу после приёма</span></div>
+      <div class="row"><span>Перезвоним</span><span>за 15 минут</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="k">Услуги</p>
+      <h2>Выберите направление</h2>
+      <p>Переключайте вкладки — в каждом направлении цены и что входит.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="diag" role="tab" aria-selected="true">Диагностика</button>
+      <button type="button" class="tab" data-tab="lechenie" role="tab" aria-selected="false">Лечение</button>
+      <button type="button" class="tab" data-tab="nablyudenie" role="tab" aria-selected="false">Наблюдение</button>
+    </div>
+    <div class="tab-panel on" id="tab-diag" role="tabpanel">
+      <div class="panel-grid">
+        <div class="panel-item"><h3>УЗИ сосудов</h3><p>Дуплексное и триплексное сканирование артерий и вен.</p><div class="price">2 900 ₽</div></div>
+        <div class="panel-item"><h3>Консультация хирурга</h3><p>Осмотр, назначение обследований и план лечения.</p><div class="price">1 800 ₽</div></div>
+        <div class="panel-item"><h3>Скрининг сосудов</h3><p>Быстрая проверка рисков — рекомендуется с 40 лет.</p><div class="price">3 500 ₽</div></div>
+        <div class="panel-item"><h3>Анализы перед приёмом</h3><p>Базовый набор анализов крови — можно сдать за один визит.</p><div class="price">от 2 100 ₽</div></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-lechenie" role="tabpanel">
+      <div class="panel-grid">
+        <div class="panel-item"><h3>Флебология</h3><p>Лечение варикоза без операции: склеротерапия и лазер.</p><div class="price">от 12 000 ₽</div></div>
+        <div class="panel-item"><h3>Плановые операции</h3><p>Хирургическое лечение в стационаре под наблюдением.</p><div class="price">индивидуально</div></div>
+        <div class="panel-item"><h3>Внутривенная терапия</h3><p>Курсовые процедуры по назначению врача.</p><div class="price">от 3 200 ₽</div></div>
+        <div class="panel-item"><h3>Сосудистый доступ</h3><p>Установка и уход за портом или катетером.</p><div class="price">от 8 500 ₽</div></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-nablyudenie" role="tabpanel">
+      <div class="panel-grid">
+        <div class="panel-item"><h3>Наблюдение после лечения</h3><p>Динамический контроль и плановые осмотры.</p><div class="price">5 900 ₽/год</div></div>
+        <div class="panel-item"><h3>Ведение после операции</h3><p>План восстановления и контрольные визиты.</p><div class="price">включено</div></div>
+        <div class="panel-item"><h3>Повторные консультации</h3><p>Ответы на вопросы и корректировка терапии.</p><div class="price">900 ₽</div></div>
+        <div class="panel-item"><h3>Выезд на дом</h3><p>Для маломобильных пациентов по договорённости.</p><div class="price">от 4 000 ₽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="k">О клинике</p>
+        <h2>Что вы получаете</h2>
+        <p>Коротко о том, как устроена работа и почему к нам возвращаются.</p>
+      </div>
+      <div class="grid2">
+        <div class="doc"><b>Диагностика за один день</b><p>УЗИ, консультация и план — за один визит, без очередей и лишних направлений.</p></div>
+        <div class="doc"><b>Опытные сосудистые хирурги</b><p>Средний стаж специалистов — 15 лет. Ведём сложные случаи и повторные операции.</p></div>
+        <div class="doc"><b>Прозрачные цены</b><p>Стоимость фиксируем до начала обследования. Платите только за назначенное.</p></div>
+        <div class="doc"><b>Сопровождение после лечения</b><p>Врач ведёт пациента и после операции, даёт план восстановления.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="doctors">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="k">Врачи</p>
+      <h2>Команда</h2>
+      <p>Листайте карточки — врачи, которые ведут пациентов от диагностики до результата.</p>
+    </div>
+    <div class="slider">
+      <div class="slider-track" id="docTrack">
+        <div class="slide">
+          <div class="avatar">С</div>
+          <div><b>Смирнов Пётр Алексеевич</b><div class="role">Сосудистый хирург · стаж 18 лет</div><p>Ведёт сложные случаи, выполняет плановые операции и консультирует после вмешательств.</p></div>
+        </div>
+        <div class="slide">
+          <div class="avatar">В</div>
+          <div><b>Виноградова Лидия Константиновна</b><div class="role">Врач УЗИ-диагностики · стаж 14 лет</div><p>Проводит дуплексное сканирование сосудов и помогает составить точный план обследования.</p></div>
+        </div>
+        <div class="slide">
+          <div class="avatar">М</div>
+          <div><b>Морозов Дмитрий Игоревич</b><div class="role">Флеболог · стаж 12 лет</div><p>Лечит варикоз без операции: склеротерапия, лазер и наблюдение после процедур.</p></div>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <div class="dots" id="docDots"><i class="on"></i><i></i><i></i></div>
+        <div class="arrows">
+          <button type="button" id="docPrev" aria-label="Предыдущий врач">←</button>
+          <button type="button" id="docNext" aria-label="Следующий врач">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="entry">
+  <div class="wrap entry-row">
+    <div>
+      <div class="section-head">
+        <p class="k">Запись</p>
+        <h2>Записаться на приём</h2>
+        <p>Оставьте контакты — администратор подберёт удобное время в течение 15 минут в рабочее время.</p>
+      </div>
+      <div class="entry-note">
+        <p>Не хотите заполнять форму? Позвоните или напишите — ответим лично.</p>
+        <div class="contact-lines">
+          <span>+7 (000) 000-00-00</span>
+          <span>info@angiocentr.ru</span>
+          <span>Москва, ул. Примерная, 14 · ежедневно 8:00–21:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="form">
+      <h2>Онлайн-запись</h2>
+      <label for="z-name">Имя</label>
+      <input id="z-name" type="text">
+      <label for="z-phone">Телефон</label>
+      <input id="z-phone" type="tel">
+      <label for="z-visit">Направление</label>
+      <select id="z-visit"><option>Консультация хирурга</option><option>УЗИ сосудов</option><option>Лечение варикоза</option><option>Скрининг</option><option>Другое</option></select>
+      <button class="btn" id="z-submit" type="button">Отправить заявку</button>
+      <div class="status" id="z-status">Заявка отправлена. Перезвоним в течение 15 минут.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Ангиоцентр</strong> — сосудистая клиника · Москва, ул. Примерная, 14</p>
+    <p>+7 (000) 000-00-00 · <span>info@angiocentr.ru</span> · Есть противопоказания, необходима консультация специалиста</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false');});
+      t.classList.add('on');t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on');});
+      var panel=document.getElementById('tab-'+t.getAttribute('data-tab'));
+      if(panel) panel.classList.add('on');
+    });
+  });
+  var track=document.getElementById('docTrack');
+  var dots=document.getElementById('docDots');
+  var slides=track.querySelectorAll('.slide').length;
+  var idx=0;
+  function go(n){
+    idx=(n+slides)%slides;
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx);});
+  }
+  document.getElementById('docPrev').addEventListener('click',function(){go(idx-1);});
+  document.getElementById('docNext').addEventListener('click',function(){go(idx+1);});
+  Array.prototype.forEach.call(dots.children,function(d,i){d.addEventListener('click',function(){go(i);});});
+  var btn=document.getElementById('z-submit');
+  if(btn) btn.addEventListener('click',function(){
+    document.getElementById('z-status').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
